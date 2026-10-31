@@ -16,7 +16,7 @@ bool identifyNumbers(string myToken){
         return false;
     for (int i = startingValue; i < myToken.length(); i++)
     {
-        if (!isdigit(myToken[i])) // https://chatgpt.com/c/6ae557a8-c934-83ea-b776-d132bc9fb8a9
+        if (!isdigit(myToken[i]))  // https://chatgpt.com/c/6ae557a8-c934-83ea-b776-d132bc9fb8a9
         // I used ChatGPT here to understand the purpose of using isdigit when defining my own boolean function to check if there is a number 0-9
             return false;
     }
