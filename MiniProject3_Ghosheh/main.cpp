@@ -505,7 +505,7 @@ void simulate(string path, ostream& out = cout) {
 }
 
 void unitTests() {
-    // Case 1: EMPTY QUEUE
+    // Case 1: Empty Queue
 
     TicketQueue numFound;
     assert(numFound.empty());
@@ -518,13 +518,13 @@ void unitTests() {
     catch (runtime_error&) {
     }
 
-    // Case 2: SINGLE-ELEMENT QUEUE
+    // Case 2: Single Element Queue
 
     Ticket myTicket{1,"A","Wi-Fi",5,0};
     numFound.enqueue(myTicket);
     assert(numFound.dequeue().myID == 1 && numFound.empty());
 
-    // Case 3: FULL QUEUE
+    // Case 3: Full Queue
 
     for (size_t i = 0; i < sizeCap; ++i) {
         myTicket.myID = static_cast<int>(i + 1);
@@ -540,14 +540,14 @@ void unitTests() {
     catch (runtime_error&) {
     }
 
-    // Case 4: CIRCULAR ARRAY WRAPAROUND
+    // Case 4: Circular Array
 
     assert(numFound.dequeue().myID == 1);
     numFound.enqueue(myTicket);
     assert(numFound.full());
     assert(numFound.at(0).myID == 2);
 
-    // Case 5: EMPTY STACK
+    // Case 5: Empty Stack
 
     ActionStack myString;
 
@@ -558,14 +558,14 @@ void unitTests() {
     catch (runtime_error&) {
     }
 
-    // Case 6: SINGLE-ELEMENT STACK
+    // Case 6: Single Element Stack
 
     myString.push({type::Add,myTicket,0});
 
     assert(myString.pop().ticket.myID == myTicket.myID);
     assert(myString.empty());
 
-    // Case 7: FULL STACK
+    // Case 7: Full Stack
 
     for (size_t i = 0; i < sizeCap; ++i) {
         myString.push({
@@ -586,7 +586,7 @@ void unitTests() {
 
     assert(myString.pop().pos == sizeCap - 1);
 
-    // Case 8: ADD TICKETS
+    // Case 8: Adding Tickets
 
     HelpDesk myPtr;
 
@@ -595,22 +595,22 @@ void unitTests() {
     myPtr.addTicket("x", "Password", 3);
     myPtr.addTicket("D", "Wi-Fi", 2);
 
-    // Case 9: CANCEL FRONT
+    // Case 9: Cancel Front
 
     myPtr.cancelTicket(1);
     assert(myPtr.numFound.at(0).myID == 2);
 
-    // Case 10: CANCEL MmyIDDLE
+    // Case 10: Cancel Middle
 
     myPtr.cancelTicket(3);
     assert(myPtr.numFound.at(1).myID == 4);
 
-    // Case 11: CANCEL REAR
+    // Case 11: Cancel Rear
 
     myPtr.cancelTicket(4);
     assert(myPtr.numFound.size() == 1);
 
-    // Case 12: THREE CONSECUTIVE UNDOS
+    // Case 12: Three Consecutive 
 
     myPtr.undoAction();
     myPtr.undoAction();
@@ -620,7 +620,7 @@ void unitTests() {
         assert(myPtr.numFound.at(i).myID == i + 1);
     }
 
-    // Case 13: MIXED ACTIONS AND UNDOS
+    // Case 13: Mixed actions AND undos
 
     myPtr.addTicket("E", "Wi-Fi", 4);
     myPtr.serveTickets();
@@ -637,14 +637,14 @@ void unitTests() {
         assert(myPtr.numFound.at(i).myID == i + 1);
     }
 
-    // Case 14: SEARCH AND ESTIMATED Time
+    // Case 14: Search and Estimated Time
 
     ostringstream out;
     myPtr.search("x", false, out);
 
     assert(out.str().find("position 3, estimated wait 15") != string::npos);
 
-    // Case 15: saveCSV AND load CSV
+    // Case 15: Save and load CSV
 
     myPtr.saveCSV("test_roundtrip.csv");
     HelpDesk helper;
