@@ -5,7 +5,7 @@ Dr. Fatema Nafa
 
 Screenshots of Test Cases are Provided:
 
-There are some hard-coded test cases within the code to showcase that the code works. The screenshots provided are simulations of the code running
+There are some hard-coded test cases within the code to showcase that the code works. The screenshots provided are simulations of the code running.
 
 Command line to run:
 
